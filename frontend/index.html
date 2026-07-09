@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Task Manager</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- ===================== AUTH VIEW ===================== -->
+<div id="auth-view" class="auth-wrap">
+  <div class="auth-card">
+    <h1>Task Manager</h1>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login">Log In</button>
+      <button class="tab-btn" data-tab="register">Register</button>
+    </div>
+
+    <form id="login-form" class="auth-form">
+      <label>Email
+        <input type="email" id="login-email" required autocomplete="email" />
+      </label>
+      <label>Password
+        <input type="password" id="login-password" required autocomplete="current-password" />
+      </label>
+      <p class="form-error" id="login-error"></p>
+      <button type="submit">Log In</button>
+    </form>
+
+    <form id="register-form" class="auth-form hidden">
+      <label>Email
+        <input type="email" id="register-email" required autocomplete="email" />
+      </label>
+      <label>Password
+        <input type="password" id="register-password" required autocomplete="new-password" minlength="8" />
+        <small>At least 8 characters</small>
+      </label>
+      <p class="form-error" id="register-error"></p>
+      <button type="submit">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD VIEW ===================== -->
+<div id="dashboard-view" class="dashboard-wrap hidden">
+  <header class="topbar">
+    <h1>Task Manager</h1>
+    <div class="topbar-right">
+      <span id="user-email"></span>
+      <button id="logout-btn" class="secondary">Log Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="task-form-card">
+      <h2 id="form-heading">New Task</h2>
+      <form id="task-form">
+        <input type="hidden" id="task-id" />
+        <label>Title
+          <input type="text" id="task-title" required maxlength="255" />
+        </label>
+        <label>Description
+          <textarea id="task-description" rows="2"></textarea>
+        </label>
+        <div class="field-row">
+          <label>Due Date
+            <input type="date" id="task-due-date" />
+          </label>
+          <label>Priority
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="task-status">
+              <option value="todo" selected>To Do</option>
+              <option value="inprogress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+        </div>
+        <p class="form-error" id="task-form-error"></p>
+        <div class="form-actions">
+          <button type="submit" id="task-submit-btn">Add Task</button>
+          <button type="button" id="task-cancel-btn" class="secondary hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="task-list-card">
+      <div class="list-header">
+        <h2>Your Tasks</h2>
+        <div class="filters">
+          <label>Status
+            <select id="filter-status">
+              <option value="">All</option>
+              <option value="todo">To Do</option>
+              <option value="inprogress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label>Priority
+            <select id="filter-priority">
+              <option value="">All</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="task-list" class="task-list"></div>
+      <p id="empty-state" class="empty-state hidden">No tasks yet. Create one above.</p>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
